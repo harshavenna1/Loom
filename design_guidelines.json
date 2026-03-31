@@ -1,0 +1,119 @@
+{
+  "project_details": {
+    "name": "Loom",
+    "type": "mobile_web_app",
+    "framework": "React Native (Expo)",
+    "routing": "expo-router",
+    "file_extension": ".js"
+  },
+  "theme_and_archetype": {
+    "theme": "Dark",
+    "archetype": "Modern Dark Neon Utility",
+    "description": "Deep near-black background highlighting warm orange-to-purple glowing gradient accents. High contrast, highly tactile, and premium utility feel, tailored for millennials and Gen-Z."
+  },
+  "colors": {
+    "background": "#0A0A0F",
+    "surface": "#1A1A24",
+    "surface_light": "#2A2A35",
+    "primary_orange": "#FF6B35",
+    "primary_purple": "#9B59B6",
+    "gradient_colors": ["#FF6B35", "#9B59B6"],
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A0A0AB",
+    "text_tertiary": "#6B6B78",
+    "border": "#2A2A35",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "typography": {
+    "font_family": "System",
+    "h1": { "fontSize": 32, "fontWeight": "bold", "lineHeight": 40 },
+    "h2": { "fontSize": 24, "fontWeight": "bold", "lineHeight": 32 },
+    "h3": { "fontSize": 20, "fontWeight": "600", "lineHeight": 28 },
+    "body_large": { "fontSize": 16, "fontWeight": "400", "lineHeight": 24 },
+    "body_medium": { "fontSize": 14, "fontWeight": "400", "lineHeight": 20 },
+    "caption": { "fontSize": 12, "fontWeight": "400", "lineHeight": 16 },
+    "button_text": { "fontSize": 16, "fontWeight": "600", "letterSpacing": 0.5 }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "border_radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "pill": 999
+  },
+  "layout_rules": {
+    "general": [
+      "Use SafeAreaView for all root screen containers to avoid notch overlap.",
+      "Use Flexbox (flex: 1) for all main layout structures.",
+      "Ensure all interactive touch targets (Buttons, Icons) are at least 48x48 points for thumb-friendliness."
+    ],
+    "styling": [
+      "Strictly use StyleSheet.create() for all styling. DO NOT use inline styles unless computing dynamic values.",
+      "DO NOT use Tailwind or standard CSS."
+    ],
+    "testing": [
+      "All interactive elements (TouchableOpacity, Pressable, TextInput) MUST include a 'testID' attribute (e.g., testID='home-grocery-tab')."
+    ]
+  },
+  "component_guidelines": {
+    "Buttons": "Height 56px, fully rounded (borderRadius: 999). Use expo-linear-gradient for primary buttons with colors ['#FF6B35', '#9B59B6'], start={{x: 0, y: 0}}, end={{x: 1, y: 0}}. Text should be white and 600 weight.",
+    "Cards": "Background color '#1A1A24', border radius 16px, padding 16px. Add a subtle 1px border using '#2A2A35' instead of heavy shadows (which perform poorly on Android).",
+    "Inputs": "Height 56px, background color '#2A2A35', border radius 12px, padding horizontal 16px. Text color white, placeholder color '#6B6B78'.",
+    "TabBar": "Background '#1A1A24', borderTop color '#2A2A35'. Active icons colored with '#FF6B35'.",
+    "Header": "Transparent or '#0A0A0F' background with no bottom border, integrating seamlessly with the dark theme."
+  },
+  "media_and_images": {
+    "logo": {
+      "url": "https://customer-assets.emergentagent.com/job_4f8f74e3-2e16-4f8e-bf1f-22312af301da/artifacts/ff6wsvmz_Loom_Logo.png",
+      "description": "Loom Brand Logo"
+    },
+    "groceries": [
+      {
+        "url": "https://images.unsplash.com/photo-1751200270667-cb13feeac24c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHw0fHxmcmVzaCUyMGdyb2Nlcmllc3xlbnwwfHx8fDE3NzQ5ODc0MzZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Fresh produce"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1714224247661-ee250f55a842?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMGdyb2Nlcmllc3xlbnwwfHx8fDE3NzQ5ODc0MzZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Fruits and vegetables"
+      }
+    ],
+    "services": [
+      {
+        "url": "https://images.unsplash.com/photo-1758272421751-963195322eaa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxob21lJTIwY2xlYW5pbmclMjBzZXJ2aWNlfGVufDB8fHx8MTc3NDk4NzQzN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Home cleaning service"
+      },
+      {
+        "url": "https://images.pexels.com/photos/17063686/pexels-photo-17063686.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Handyman/Electrician/Plumber repair"
+      }
+    ],
+    "banners": [
+      {
+        "url": "https://images.unsplash.com/photo-1604742763104-86a0cf0aa1c2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMGdyb2Nlcmllc3xlbnwwfHx8fDE3NzQ5ODc0MzZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Grocery promo banner background"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly build the app using React Native and expo-router. No web technologies.",
+    "Use .js extensions for all files.",
+    "Do NOT use HTML, Tailwind CSS, Shadcn, or Web components. Use native components (View, Text, Image, ScrollView, TouchableOpacity, StyleSheet).",
+    "Install and use 'expo-linear-gradient' for the primary buttons, prominent headers, or the brand logo glow effect using the provided gradient colors.",
+    "Implement the Dual-Mode Home Screen: Include a sleek horizontal toggle switch or top tab bar (under the header) to switch between 'Groceries' and 'Services'.",
+    "For the MVP, simulate data where necessary (mock products, mock categories, mock services). Guest mode means no login/signup screens.",
+    "Use testID attribute on all TouchableOpacities, Pressables, TextInputs, and actionable inputs (e.g., testID='checkout-button', testID='grocery-tab').",
+    "Use the provided logo URL and imagery across the Home, Details, and Service screens.",
+    "Ensure all lists use FlatList or ScrollView with proper contentContainerStyle for padding (e.g., bottom padding for last item visibility).",
+    "The app is Android-first and Mobile-first: Keep touch targets large and typography highly legible against the dark '#0A0A0F' background."
+  ]
+}
