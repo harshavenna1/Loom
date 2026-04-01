@@ -316,5 +316,5 @@ test_plan:
   test_priority: "high_first"
 
 agent_communication:
-  - agent: "main"
-    message: "Completed Delivery Partner App implementation. Fixed multiple bugs: (1) Backend no_partner query now uses $or/$exists instead of == None, (2) Added missing @api_router.post('/bookings') decorator, (3) Removed dead code from list_orders. Frontend: (1) Root layout now registers (partner) and partner-login screens, (2) Added Partner CTA to Profile screen. All partner screens (login, dashboard, history, earnings) were created by previous agent. Please test backend endpoints first, then frontend partner flow."
+  - agent: "testing"
+    message: "Backend 11/11 pass. Frontend 100% pass. All partner flows working: Login→Dashboard→Accept Order→Start Delivery→Mark Delivered. History and Earnings screens working. Profile CTA working. Backend fixes verified: no_partner query, bookings decorator. Auth is MOCKED (AsyncStorage) as expected."
