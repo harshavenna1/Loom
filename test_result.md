@@ -98,6 +98,223 @@
 
 
 
-#====================================================================================================
-# Testing Data - Main Agent and testing sub agent both should log testing data below this section
-#====================================================================================================
+user_problem_statement: "Build Loom, a hyperlocal delivery and home services app (Blinkit + Urban Company). Customer app (grocery + services), Delivery Partner app. Dark theme. Expo + FastAPI + MongoDB. Mock auth & payments."
+
+backend:
+  - task: "GET /api/products and /api/services endpoints"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Both endpoints return seeded data correctly"
+
+  - task: "POST /api/orders - Create order"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Order creation works with all required fields"
+
+  - task: "POST /api/bookings - Create booking"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Fixed missing @api_router.post('/bookings') decorator. Was working before but decorator was accidentally removed."
+
+  - task: "PATCH /api/orders/{id}/status - Update order status"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Status update works for all valid statuses"
+
+  - task: "PATCH /api/orders/{id}/accept - Accept order by partner"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Newly implemented. Accepts order if not already assigned, sets delivery_partner_id and status=assigned. Needs testing."
+
+  - task: "GET /api/orders?no_partner=true - List unassigned orders"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Fixed query bug: previously used {delivery_partner_id: None} which missed orders without the field (due to exclude_none=True in to_mongo). Now uses $or with $exists check. Needs testing."
+
+  - task: "GET /api/partner/stats/{partner_id} - Partner stats"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Returns today_deliveries, total_deliveries, active_orders, earnings. Needs testing."
+
+frontend:
+  - task: "Customer Home Screen - product/service browsing"
+    implemented: true
+    working: true
+    file: "frontend/app/(tabs)/home.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Home screen loads products and services correctly"
+
+  - task: "Cart and Checkout flow"
+    implemented: true
+    working: true
+    file: "frontend/app/(tabs)/cart.tsx, frontend/app/checkout.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Add to cart, checkout, and order creation works"
+
+  - task: "Order tracking screen"
+    implemented: true
+    working: true
+    file: "frontend/app/track/[id].tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Tracking screen shows order status correctly"
+
+  - task: "Partner Login screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/partner-login.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created. Takes name, phone, optional vehicle. Saves to AsyncStorage. Navigates to (partner)/dashboard."
+
+  - task: "Partner Dashboard - view/accept available orders"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(partner)/dashboard.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Shows available orders, active delivery, stats. Accept/start/complete flow implemented."
+
+  - task: "Partner History screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(partner)/history.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Lists completed deliveries for the partner. Needs testing."
+
+  - task: "Partner Earnings screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(partner)/earnings.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Shows total earnings, stats, recent deliveries breakdown. Needs testing."
+
+  - task: "Profile screen - Partner CTA button"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added Deliver with Loom banner with navigation to /partner-login. Needs testing."
+
+  - task: "Root layout - (partner) and partner-login screen registration"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/_layout.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Added Stack.Screen for partner-login and (partner) route group. Needed for proper navigation."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "PATCH /api/orders/{id}/accept - Accept order by partner"
+    - "GET /api/orders?no_partner=true - List unassigned orders"
+    - "GET /api/partner/stats/{partner_id} - Partner stats"
+    - "POST /api/bookings - Create booking"
+    - "Partner Login screen"
+    - "Partner Dashboard - view/accept available orders"
+    - "Partner History screen"
+    - "Partner Earnings screen"
+    - "Profile screen - Partner CTA button"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Completed Delivery Partner App implementation. Fixed multiple bugs: (1) Backend no_partner query now uses $or/$exists instead of == None, (2) Added missing @api_router.post('/bookings') decorator, (3) Removed dead code from list_orders. Frontend: (1) Root layout now registers (partner) and partner-login screens, (2) Added Partner CTA to Profile screen. All partner screens (login, dashboard, history, earnings) were created by previous agent. Please test backend endpoints first, then frontend partner flow."

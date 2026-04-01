@@ -81,6 +81,8 @@ class Order(BaseDocument):
     total: float
     payment_method: str
     status: str = "pending"
+    delivery_partner_id: Optional[str] = None
+    delivery_partner_name: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class Booking(BaseDocument):
@@ -120,9 +122,27 @@ class CreateBookingRequest(BaseModel):
 class StatusUpdate(BaseModel):
     status: str
 
-@api_router.get("/")
-async def root():
-    return {"message": "Loom API v1.0", "status": "running"}
+class AcceptOrderRequest(BaseModel):
+    partner_id: str
+    partner_name: str
+
+@api_router.get("/orders")
+async def list_orders(
+    status: Optional[str] = None,
+    partner_id: Optional[str] = None,
+    no_partner: bool = False,
+    limit: int = 50
+):
+    query: dict = {}
+    if status:
+        statuses = [s.strip() for s in status.split(",")]
+        query["status"] = {"$in": statuses}
+    if no_partner:
+        query["$or"] = [{"delivery_partner_id": {"$exists": False}}, {"delivery_partner_id": None}]
+    elif partner_id:
+        query["delivery_partner_id"] = partner_id
+    docs = await db.orders.find(query).sort("created_at", -1).limit(limit).to_list(limit)
+    return [Order.from_mongo(doc).model_dump() for doc in docs]
 
 @api_router.get("/products")
 async def get_products(category: Optional[str] = None, limit: int = 20):
@@ -184,6 +204,41 @@ async def update_order_status(order_id: str, body: StatusUpdate):
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid order ID")
     return Order.from_mongo(doc).model_dump()
+
+@api_router.patch("/orders/{order_id}/accept")
+async def accept_order(order_id: str, body: AcceptOrderRequest):
+    try:
+        doc = await db.orders.find_one({"_id": ObjectId(order_id)})
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid order ID")
+    if not doc:
+        raise HTTPException(status_code=404, detail="Order not found")
+    if doc.get("delivery_partner_id"):
+        raise HTTPException(status_code=409, detail="Order already accepted by another partner")
+    if doc.get("status") not in ["pending", "confirmed", "preparing"]:
+        raise HTTPException(status_code=400, detail="Order not available for acceptance")
+    await db.orders.update_one(
+        {"_id": ObjectId(order_id)},
+        {"$set": {"status": "assigned", "delivery_partner_id": body.partner_id, "delivery_partner_name": body.partner_name}}
+    )
+    doc = await db.orders.find_one({"_id": ObjectId(order_id)})
+    return Order.from_mongo(doc).model_dump()
+
+@api_router.get("/partner/stats/{partner_id}")
+async def get_partner_stats(partner_id: str):
+    total = await db.orders.count_documents({"delivery_partner_id": partner_id, "status": "delivered"})
+    active = await db.orders.count_documents({"delivery_partner_id": partner_id, "status": {"$in": ["assigned", "out_for_delivery"]}})
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_count = await db.orders.count_documents({"delivery_partner_id": partner_id, "status": "delivered", "created_at": {"$gte": today_start}})
+    return {
+        "total_deliveries": total,
+        "total_earnings": total * 50.0,
+        "active_orders": active,
+        "today_deliveries": today_count,
+        "today_earnings": today_count * 50.0,
+        "earnings_per_delivery": 50.0,
+    }
+
 
 @api_router.post("/bookings")
 async def create_booking(req: CreateBookingRequest):

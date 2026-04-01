@@ -3,11 +3,12 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS, RAD } from '../../utils/theme';
 
 export default function ProfileScreen() {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [orderCount, setOrderCount] = useState(0);
@@ -140,6 +141,29 @@ export default function ProfileScreen() {
             ))}
           </View>
 
+          {/* Partner CTA */}
+          <TouchableOpacity
+            testID="partner-cta-btn"
+            style={styles.partnerCta}
+            onPress={() => router.push('/partner-login')}
+          >
+            <LinearGradient
+              colors={['#FF6B3520', '#9B59B620']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.partnerCtaGrad}
+            >
+              <View style={styles.partnerCtaLeft}>
+                <Text style={styles.partnerCtaIcon}>🛵</Text>
+                <View>
+                  <Text style={styles.partnerCtaTitle}>Deliver with Loom</Text>
+                  <Text style={styles.partnerCtaSub}>Earn ₹50 per delivery · Flexible hours</Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={COLORS.orange} />
+            </LinearGradient>
+          </TouchableOpacity>
+
           <Text style={styles.version}>Loom v1.0 — Hyperlocal made easy 🌟</Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -173,4 +197,10 @@ const styles = StyleSheet.create({
   menuIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#FF6B3520', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   menuLabel: { flex: 1, color: COLORS.white, fontSize: 14, fontWeight: '500' },
   version: { color: COLORS.darkGray, fontSize: 12, textAlign: 'center', marginTop: 24, marginBottom: 8 },
+  partnerCta: { marginHorizontal: 16, marginTop: 20, borderRadius: RAD.lg, overflow: 'hidden', borderWidth: 1, borderColor: COLORS.orange + '40' },
+  partnerCtaGrad: { flexDirection: 'row', alignItems: 'center', padding: 16 },
+  partnerCtaLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  partnerCtaIcon: { fontSize: 32 },
+  partnerCtaTitle: { color: COLORS.white, fontSize: 15, fontWeight: '700', marginBottom: 2 },
+  partnerCtaSub: { color: COLORS.gray, fontSize: 12 },
 });
